@@ -18,6 +18,8 @@ return {
                     side = "left",
                 },
             })
+
+            vim.keymap.set("n", "<leader>tt", "<cmd>NvimTreeToggle<cr>")
         end,
     },
 }

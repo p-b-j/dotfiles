@@ -25,19 +25,9 @@ return {
     {
         "neovim/nvim-lspconfig",
         config = function()
-            local lspconfig_defaults = require("lspconfig").util.default_config
-            lspconfig_defaults.capabilities = vim.tbl_deep_extend(
-                "force",
-                lspconfig_defaults.capabilities,
-                require("cmp_nvim_lsp").default_capabilities()
-            )
-
-            local lspconfig = require("lspconfig")
-            lspconfig.clangd.setup({})
-            lspconfig.lua_ls.setup({})
-            lspconfig.lexical.setup({
-                cmd = { "lexical" },
-            })
+            vim.lsp.enable("clangd")
+            vim.lsp.enable("lua_ls")
+            vim.lsp.enable("expert")
 
             lsp_helpers.configure_key_bindings()
         end,
