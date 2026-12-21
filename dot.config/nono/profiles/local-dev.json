@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "name": "local-dev",
+    "description": "Local development with read-only access to the Nix store"
+  },
+  "extends": "default",
+  "network": {
+    "block": true
+  },
+  "filesystem": {
+    "allow": ["$WORKDIR"],
+    "read": ["/nix/store"]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "meta": { "name": "pi-base", "description": "Shared Pi sandbox, local Git, and scoped OpenAI API access" },
+  "extends": "default",
+  "filesystem": {
+    "allow": ["$WORKDIR", "$HOME/.pi/nono-sessions"],
+    "read": ["/nix/store"],
+    "deny": ["$HOME/.pi/agent"]
+  },
+  "environment": {
+    "allow_vars": ["HOME", "PATH", "TERM", "COLORTERM", "LANG", "LC_*", "TMPDIR", "USER", "SHELL"],
+    "set_vars": {
+      "PI_CODING_AGENT_SESSION_DIR": "$HOME/.pi/nono-sessions",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "GH_PROMPT_DISABLED": "1"
+    }
+  },
+  "network": {
+    "allow_domain": [
+      { "domain": "api.openai.com", "endpoints": [{ "method": "POST", "path": "/v1/responses" }] }
+    ]
+  },
+  "binary": "/bin/sh",
+  "command_args": [
+    "-ec",
+    "unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy NODE_USE_ENV_PROXY\ndir=$(mktemp -d)\ntrap 'rm -rf -- \"$dir\"' EXIT\nexport GH_CONFIG_DIR=\"$dir/gh\"\nmkdir -p \"$GH_CONFIG_DIR\"\n# gh uses the forward proxy; Pi uses the OpenAI reverse route below.\ncase ${GITHUB_REVIEW_BASE_URL:-} in\n  http://127.0.0.1:*)\n    proxy=${GITHUB_REVIEW_BASE_URL#http://}\n    proxy=${proxy%%/*}\n    export HTTPS_PROXY=\"http://nono:${NONO_PROXY_TOKEN:?}@$proxy\"\n    ;;\nesac\nprintf '{\"providers\":{\"openai\":{\"baseUrl\":\"%s/v1\"}}}' \"${OPENAI_BASE_URL:?}\" > \"$dir/models.json\"\npi --agent-dir \"$dir\" --model openai/gpt-6.2-sol"
+  ]
+}

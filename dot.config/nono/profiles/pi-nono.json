@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "name": "pi-nono",
+    "description": "Pi with write access to live nono profiles. Local docs: nono profile guide and nono profile schema."
+  },
+  "extends": "pi",
+  "filesystem": {
+    "allow": ["$HOME/.config/nono"]
+  }
+}
