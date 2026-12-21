@@ -21,6 +21,7 @@ bindings = [
   { key = "P", mods = "Command", chars = "\u0010" },
   { key = "Q", mods = "Command", chars = "\u0011" },
   { key = "R", mods = "Command", chars = "\u0012" },
+  { key = "S", mods = "Command", chars = "\u0013" },
   { key = "U", mods = "Command", chars = "\u0015" },
   { key = "V", mods = "Command", chars = "\u0016" },
   { key = "W", mods = "Command", chars = "\u0017" },
